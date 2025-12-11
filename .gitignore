@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# Dependencies
+node_modules/
+
+# Env
+.env
+.env.local
+
+# Claude Code
+.claude/
+CLAUDE.md

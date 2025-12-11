@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Reality Glitcher - Muripo Day 13</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+    :root {
+      --cyber-green: #00ff00;
+      --cyber-magenta: #ff00ff;
+      --cyber-cyan: #00ffff;
+    }
+
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    /* Scanline effect */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 0, 0.02) 2px,
+        rgba(0, 255, 0, 0.02) 4px
+      );
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .cyber-glow {
+      text-shadow:
+        0 0 10px var(--cyber-green),
+        0 0 20px var(--cyber-green),
+        0 0 30px var(--cyber-green);
+    }
+
+    .cyber-border {
+      border: 2px solid var(--cyber-green);
+      box-shadow:
+        0 0 10px rgba(0, 255, 0, 0.3),
+        inset 0 0 10px rgba(0, 255, 0, 0.1);
+    }
+
+    /* Bookmarklet drag area */
+    .bookmarklet-link {
+      display: inline-block;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+      border: 2px solid var(--cyber-green);
+      color: var(--cyber-green);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+      cursor: grab;
+    }
+
+    .bookmarklet-link:hover {
+      background: var(--cyber-green);
+      color: #000;
+      box-shadow:
+        0 0 20px var(--cyber-green),
+        0 0 40px var(--cyber-green);
+      transform: scale(1.05);
+    }
+
+    .bookmarklet-link:active {
+      cursor: grabbing;
+    }
+
+    /* Feature cards */
+    .feature-card {
+      background: rgba(0, 255, 0, 0.05);
+      border: 1px solid rgba(0, 255, 0, 0.2);
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--cyber-green);
+      box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+    }
+
+    /* Demo iframe */
+    .demo-frame {
+      border: 2px solid var(--cyber-green);
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+    }
+
+    /* Glitch text animation */
+    @keyframes glitch {
+      0%, 100% { text-shadow: 2px 0 var(--cyber-magenta), -2px 0 var(--cyber-cyan); }
+      25% { text-shadow: -2px 0 var(--cyber-magenta), 2px 0 var(--cyber-cyan); }
+      50% { text-shadow: 2px 2px var(--cyber-magenta), -2px -2px var(--cyber-cyan); }
+      75% { text-shadow: -2px -2px var(--cyber-magenta), 2px 2px var(--cyber-cyan); }
+    }
+
+    .glitch-text {
+      animation: glitch 0.3s infinite;
+    }
+
+    /* Key styling */
+    kbd {
+      background: #222;
+      border: 1px solid #444;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body class="p-8">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <header class="text-center mb-12">
+      <p class="text-sm text-gray-500 mb-4">
+        <a href="https://tznthou.github.io/muripo-hq/" class="hover:text-green-400 transition">
+          &larr; Back to Muripo HQ
+        </a>
+      </p>
+
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 cyber-glow glitch-text" style="color: var(--cyber-green)">
+        CYBER_REALITY_GLITCHER
+      </h1>
+
+      <p class="text-xl text-gray-400">
+        Transform any webpage into <span class="text-green-400">cyberpunk glitch mode</span>
+      </p>
+
+      <p class="text-sm text-gray-600 mt-2">
+        Muripo Day 13 | 2025-12-12
+      </p>
+    </header>
+
+    <!-- Install Section -->
+    <section class="mb-12 text-center">
+      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; INSTALL_</h2>
+
+      <div class="cyber-border rounded-lg p-8 bg-black/50">
+        <p class="text-gray-400 mb-6">
+          Drag this button to your bookmarks bar:
+        </p>
+
+        <a class="bookmarklet-link" href="javascript:(function(){if(window.__CYBER_GLITCHER__)return;var s=document.createElement('script');s.src='https://tznthou.github.io/day-13-cyber-glitch/dist/glitcher.min.js';document.body.appendChild(s);})();">
+          CYBER_GLITCH
+        </a>
+
+        <p class="text-sm text-gray-500 mt-6">
+          Or right-click &rarr; "Add to bookmarks"
+        </p>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; FEATURES_</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Text Scramble -->
+        <div class="feature-card rounded-lg p-6">
+          <div class="text-3xl mb-3">
+            <span class="glitch-text">ABC</span>
+          </div>
+          <h3 class="text-lg font-bold text-green-400 mb-2">Data Scramble</h3>
+          <p class="text-sm text-gray-400">
+            <kbd>Hover</kbd> over text to scramble it into random glitch characters.
+            Text restores progressively when you move away.
+          </p>
+        </div>
+
+        <!-- Image Glitch -->
+        <div class="feature-card rounded-lg p-6">
+          <div class="text-3xl mb-3" style="text-shadow: -3px 0 var(--cyber-magenta), 3px 0 var(--cyber-cyan);">
+            IMG
+          </div>
+          <h3 class="text-lg font-bold text-green-400 mb-2">Visual Corruption</h3>
+          <p class="text-sm text-gray-400">
+            <kbd>Hover</kbd> over images to trigger RGB separation, shake effect, and random color inversion.
+          </p>
+        </div>
+
+        <!-- Element Zap -->
+        <div class="feature-card rounded-lg p-6">
+          <div class="text-3xl mb-3 text-green-400 opacity-50">
+            [null]
+          </div>
+          <h3 class="text-lg font-bold text-green-400 mb-2">Element Zap</h3>
+          <p class="text-sm text-gray-400">
+            <kbd>Click</kbd> any element to delete it with a spinning animation.
+            Perfect for removing annoying ads!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; CONTROLS_</h2>
+
+      <div class="cyber-border rounded-lg p-6 bg-black/50">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-green-900">
+              <th class="text-left py-3 text-green-400">Action</th>
+              <th class="text-left py-3 text-green-400">Effect</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-400">
+            <tr class="border-b border-green-900/30">
+              <td class="py-3"><kbd>Hover</kbd> text</td>
+              <td class="py-3">Scramble text into glitch characters</td>
+            </tr>
+            <tr class="border-b border-green-900/30">
+              <td class="py-3"><kbd>Hover</kbd> image</td>
+              <td class="py-3">Apply RGB split and shake effect</td>
+            </tr>
+            <tr class="border-b border-green-900/30">
+              <td class="py-3"><kbd>Click</kbd> element</td>
+              <td class="py-3">Delete element with zap animation</td>
+            </tr>
+            <tr class="border-b border-green-900/30">
+              <td class="py-3"><kbd>Shift</kbd> + <kbd>Click</kbd></td>
+              <td class="py-3">Lock text in permanent scramble mode</td>
+            </tr>
+            <tr>
+              <td class="py-3">Control Panel</td>
+              <td class="py-3">Toggle on/off, sound, or reset page</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; DEMO_</h2>
+
+      <div class="demo-frame rounded-lg overflow-hidden">
+        <iframe
+          src="demo/test-page.html"
+          class="w-full h-[600px] bg-white"
+          title="Cyber Glitcher Demo"
+        ></iframe>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 mt-4">
+        The glitcher is already active in this demo. Try hovering and clicking!
+      </p>
+    </section>
+
+    <!-- Tech Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; TECH_STACK_</h2>
+
+      <div class="cyber-border rounded-lg p-6 bg-black/50">
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><span class="text-green-400">Language:</span> Vanilla JavaScript (ES6+)</li>
+          <li><span class="text-green-400">Pattern:</span> IIFE with Event Delegation</li>
+          <li><span class="text-green-400">State:</span> WeakMap for memory-safe element tracking</li>
+          <li><span class="text-green-400">Audio:</span> Web Audio API synthesized sounds</li>
+          <li><span class="text-green-400">CSS:</span> Dynamic injection with keyframe animations</li>
+          <li><span class="text-green-400">Size:</span> ~12KB minified</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-gray-600 text-sm py-8 border-t border-green-900/30">
+      <p>
+        Made with
+        <span class="text-green-400">&lt;/&gt;</span>
+        for
+        <a href="https://tznthou.github.io/muripo-hq/" class="text-green-400 hover:underline">
+          Muripo 30-Day Challenge
+        </a>
+      </p>
+      <p class="mt-2">
+        <a href="https://github.com/tznthou/day-13-cyber-glitch" class="text-gray-500 hover:text-green-400 transition">
+          View on GitHub
+        </a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
