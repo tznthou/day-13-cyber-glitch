@@ -26,6 +26,29 @@
     dark: 'rgba(0, 0, 0, 0.95)'
   };
 
+  // ===== Timing Constants (in milliseconds) =====
+  const TIMING = {
+    SCRAMBLE_INTERVAL: 50,       // 文字擾亂更新間隔
+    RESTORE_CHAR_DELAY: 25,      // 每個字元還原間隔
+    RESTORE_MULTIPLIER: 30,      // 還原時間計算係數
+    RESTORE_BUFFER: 100          // 還原緩衝時間
+  };
+
+  // ===== Audio Constants =====
+  const AUDIO = {
+    GLITCH_VOLUME: 0.03,         // Glitch 音效音量
+    GLITCH_DURATION: 0.08,       // Glitch 音效持續時間（秒）
+    GLITCH_FREQ_MIN: 150,        // Glitch 音效最低頻率
+    GLITCH_FREQ_RANGE: 400,      // Glitch 音效頻率範圍
+    GLITCH_FREQ_END: 50,         // Glitch 音效結束頻率
+    ZAP_VOLUME: 0.06,            // Zap 音效音量
+    ZAP_DURATION: 0.25,          // Zap 音效持續時間（秒）
+    ZAP_FREQ_1_START: 600,       // Zap 音效頻率 1 起始
+    ZAP_FREQ_1_END: 30,          // Zap 音效頻率 1 結束
+    ZAP_FREQ_2_START: 800,       // Zap 音效頻率 2 起始
+    ZAP_FREQ_2_END: 50           // Zap 音效頻率 2 結束
+  };
+
   // ===== State Management =====
   const state = {
     enabled: true,
@@ -308,7 +331,7 @@
     // Start scrambling
     data.intervalId = setInterval(() => {
       el.textContent = data.original.split('').map(scrambleChar).join('');
-    }, 50);
+    }, TIMING.SCRAMBLE_INTERVAL);
 
     // Play sound
     if (state.soundEnabled) {
@@ -341,14 +364,14 @@
       chars[i] = original[i];
       el.textContent = chars.join('');
       i++;
-    }, 25);
+    }, TIMING.RESTORE_CHAR_DELAY);
 
     // Store timeout ID for cleanup
     data.restoreTimeoutId = setTimeout(() => {
       clearInterval(restoreInterval);
       el.textContent = original;
       el.classList.remove('cyber-scramble');
-    }, original.length * 30 + 100);
+    }, original.length * TIMING.RESTORE_MULTIPLIER + TIMING.RESTORE_BUFFER);
   }
 
   function lockScramble(el) {
@@ -447,19 +470,25 @@
       const gain = ctx.createGain();
 
       osc.type = 'square';
-      osc.frequency.setValueAtTime(150 + Math.random() * 400, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(50, ctx.currentTime + 0.08);
+      osc.frequency.setValueAtTime(
+        AUDIO.GLITCH_FREQ_MIN + Math.random() * AUDIO.GLITCH_FREQ_RANGE,
+        ctx.currentTime
+      );
+      osc.frequency.exponentialRampToValueAtTime(
+        AUDIO.GLITCH_FREQ_END,
+        ctx.currentTime + AUDIO.GLITCH_DURATION
+      );
 
-      gain.gain.setValueAtTime(0.03, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(AUDIO.GLITCH_VOLUME, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + AUDIO.GLITCH_DURATION);
 
       osc.connect(gain);
       gain.connect(ctx.destination);
 
       osc.start();
-      osc.stop(ctx.currentTime + 0.08);
+      osc.stop(ctx.currentTime + AUDIO.GLITCH_DURATION);
     } catch (e) {
-      // Silent fail
+      console.error('[CYBER_GLITCHER] Audio error:', e);
     }
   }
 
@@ -474,15 +503,21 @@
       const gain = ctx.createGain();
 
       osc1.type = 'sawtooth';
-      osc1.frequency.setValueAtTime(600, ctx.currentTime);
-      osc1.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 0.25);
+      osc1.frequency.setValueAtTime(AUDIO.ZAP_FREQ_1_START, ctx.currentTime);
+      osc1.frequency.exponentialRampToValueAtTime(
+        AUDIO.ZAP_FREQ_1_END,
+        ctx.currentTime + AUDIO.ZAP_DURATION
+      );
 
       osc2.type = 'square';
-      osc2.frequency.setValueAtTime(800, ctx.currentTime);
-      osc2.frequency.exponentialRampToValueAtTime(50, ctx.currentTime + 0.2);
+      osc2.frequency.setValueAtTime(AUDIO.ZAP_FREQ_2_START, ctx.currentTime);
+      osc2.frequency.exponentialRampToValueAtTime(
+        AUDIO.ZAP_FREQ_2_END,
+        ctx.currentTime + AUDIO.ZAP_DURATION * 0.8
+      );
 
-      gain.gain.setValueAtTime(0.06, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      gain.gain.setValueAtTime(AUDIO.ZAP_VOLUME, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + AUDIO.ZAP_DURATION);
 
       osc1.connect(gain);
       osc2.connect(gain);
@@ -490,10 +525,10 @@
 
       osc1.start();
       osc2.start();
-      osc1.stop(ctx.currentTime + 0.25);
-      osc2.stop(ctx.currentTime + 0.25);
+      osc1.stop(ctx.currentTime + AUDIO.ZAP_DURATION);
+      osc2.stop(ctx.currentTime + AUDIO.ZAP_DURATION);
     } catch (e) {
-      // Silent fail
+      console.error('[CYBER_GLITCHER] Audio error:', e);
     }
   }
 
@@ -538,13 +573,21 @@
     btn.textContent = state.soundEnabled ? '[SOUND: ON]' : '[SOUND: OFF]';
     btn.classList.toggle('active', state.soundEnabled);
 
-    // Resume audio context on first enable
+    // Resume audio context on first enable (required by modern browsers)
     if (state.soundEnabled) {
       const ctx = getAudioContext();
       if (ctx.state === 'suspended') {
-        ctx.resume();
+        ctx.resume()
+          .then(() => {
+            console.log('[CYBER_GLITCHER] Audio context resumed');
+            playGlitchSound();
+          })
+          .catch((err) => {
+            console.error('[CYBER_GLITCHER] Failed to resume audio:', err);
+          });
+      } else {
+        playGlitchSound();
       }
-      playGlitchSound();
     }
   }
 

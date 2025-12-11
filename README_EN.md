@@ -7,13 +7,27 @@
 
 > Transform any webpage into Cyberpunk glitch mode
 
-[← Back to Muripo HQ](https://tznthou.github.io/muripo-hq/) | [中文版](README.md)
+[中文版](README.md)
 
 ---
 
 ## TL;DR
 
 A bookmarklet tool that activates glitch effects on any website. Hover over text to scramble it into random characters, hover over images to trigger RGB separation and shake, click any element to make it spin and disappear. Perfect for "hacking" annoying ads or pretending you're a movie hacker.
+
+---
+
+## Developer's Notes
+
+The original idea behind this project was to create a **shift in experience**.
+
+I wanted to build a "destroyer" — or perhaps a "reality changer." Starting with webpages — when you hover over text, it instantly crumbles into gibberish; those annoying ads? Smash them to pieces! Images flicker and shake like they're glitching out.
+
+The core concept: **Let us view webpages from a completely different perspective.**
+
+Every webpage is someone else's carefully designed "reality." But with this tool, you can temporarily break it, distort it, or even erase parts of it. The thrill of "destruction," combined with a cyberpunk visual style — I thought that would be a really fun effect.
+
+So, I built this. 🎮
 
 ---
 
@@ -191,9 +205,9 @@ After activation, a control panel appears at the bottom-right:
 
 ```
 day-13-cyber-glitch/
-├── index.html              # Landing page + installation guide
+├── index.html              # Landing page + installation guide (EN/ZH toggle)
 ├── src/
-│   └── glitcher.js         # Core script (documented, ~400 lines)
+│   └── glitcher.js         # Core script (documented, ~650 lines)
 ├── dist/
 │   └── glitcher.min.js     # Minified version (~12KB)
 ├── demo/
@@ -228,6 +242,14 @@ function scrambleChar(char) {
 ### Progressive Restore Animation
 
 ```javascript
+// Centralized timing constants
+const TIMING = {
+  SCRAMBLE_INTERVAL: 50,    // Text scramble update interval
+  RESTORE_CHAR_DELAY: 25,   // Delay between each character restore
+  RESTORE_MULTIPLIER: 30,   // Restore time calculation coefficient
+  RESTORE_BUFFER: 100       // Restore buffer time
+};
+
 function restoreText(el, original) {
   const chars = el.textContent.split('');
   let i = 0;
@@ -240,7 +262,7 @@ function restoreText(el, original) {
     chars[i] = original[i];  // Restore one character at a time
     el.textContent = chars.join('');
     i++;
-  }, 25);  // 25ms per character
+  }, TIMING.RESTORE_CHAR_DELAY);  // Using constants for easy adjustment
 }
 ```
 

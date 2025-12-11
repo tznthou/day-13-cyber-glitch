@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -120,38 +120,82 @@
       padding: 2px 8px;
       font-size: 0.9em;
     }
+
+    /* Language switcher */
+    .lang-switcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 8px 12px;
+      border: 1px solid var(--cyber-green);
+      border-radius: 4px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #666;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: var(--cyber-green);
+    }
+
+    .lang-btn.active {
+      color: var(--cyber-green);
+      text-shadow: 0 0 10px var(--cyber-green);
+    }
+
+    .lang-divider {
+      color: #444;
+    }
+
+    /* Language visibility control */
+    html[lang="en"] .lang-zh { display: none; }
+    html[lang="zh-TW"] .lang-en { display: none; }
   </style>
 </head>
 <body class="p-8">
+  <!-- Language Switcher -->
+  <div class="lang-switcher">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <span class="lang-divider">|</span>
+    <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">中</button>
+  </div>
+
   <div class="max-w-4xl mx-auto">
     <!-- Header -->
     <header class="text-center mb-12">
-      <p class="text-sm text-gray-500 mb-4">
-        <a href="https://tznthou.github.io/muripo-hq/" class="hover:text-green-400 transition">
-          &larr; Back to Muripo HQ
-        </a>
-      </p>
-
       <h1 class="text-4xl md:text-5xl font-bold mb-4 cyber-glow glitch-text" style="color: var(--cyber-green)">
         CYBER_REALITY_GLITCHER
       </h1>
 
       <p class="text-xl text-gray-400">
-        Transform any webpage into <span class="text-green-400">cyberpunk glitch mode</span>
-      </p>
-
-      <p class="text-sm text-gray-600 mt-2">
-        Muripo Day 13 | 2025-12-12
+        <span class="lang-en">Transform any webpage into <span class="text-green-400">cyberpunk glitch mode</span></span>
+        <span class="lang-zh">將任何網頁轉變為<span class="text-green-400">賽博龐克故障模式</span></span>
       </p>
     </header>
 
     <!-- Install Section -->
     <section class="mb-12 text-center">
-      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; INSTALL_</h2>
+      <h2 class="text-2xl font-bold mb-6 text-green-400">
+        <span class="lang-en">&gt; INSTALL_</span>
+        <span class="lang-zh">&gt; 安裝_</span>
+      </h2>
 
       <div class="cyber-border rounded-lg p-8 bg-black/50">
         <p class="text-gray-400 mb-6">
-          Drag this button to your bookmarks bar:
+          <span class="lang-en">Drag this button to your bookmarks bar:</span>
+          <span class="lang-zh">將此按鈕拖曳到書籤列：</span>
         </p>
 
         <a class="bookmarklet-link" href="javascript:(function(){if(window.__CYBER_GLITCHER__)return;var s=document.createElement('script');s.src='https://tznthou.github.io/day-13-cyber-glitch/dist/glitcher.min.js';document.body.appendChild(s);})();">
@@ -159,14 +203,18 @@
         </a>
 
         <p class="text-sm text-gray-500 mt-6">
-          Or right-click &rarr; "Add to bookmarks"
+          <span class="lang-en">Or right-click &rarr; "Add to bookmarks"</span>
+          <span class="lang-zh">或右鍵點擊 &rarr;「加入書籤」</span>
         </p>
       </div>
     </section>
 
     <!-- Features Section -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; FEATURES_</h2>
+      <h2 class="text-2xl font-bold mb-6 text-green-400">
+        <span class="lang-en">&gt; FEATURES_</span>
+        <span class="lang-zh">&gt; 功能_</span>
+      </h2>
 
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Text Scramble -->
@@ -174,10 +222,13 @@
           <div class="text-3xl mb-3">
             <span class="glitch-text">ABC</span>
           </div>
-          <h3 class="text-lg font-bold text-green-400 mb-2">Data Scramble</h3>
+          <h3 class="text-lg font-bold text-green-400 mb-2">
+            <span class="lang-en">Data Scramble</span>
+            <span class="lang-zh">資料擾亂</span>
+          </h3>
           <p class="text-sm text-gray-400">
-            <kbd>Hover</kbd> over text to scramble it into random glitch characters.
-            Text restores progressively when you move away.
+            <span class="lang-en"><kbd>Hover</kbd> over text to scramble it into random glitch characters. Text restores progressively when you move away.</span>
+            <span class="lang-zh"><kbd>懸停</kbd> 在文字上，將其轉換為隨機故障字元。移開滑鼠後文字會逐字還原。</span>
           </p>
         </div>
 
@@ -186,9 +237,13 @@
           <div class="text-3xl mb-3" style="text-shadow: -3px 0 var(--cyber-magenta), 3px 0 var(--cyber-cyan);">
             IMG
           </div>
-          <h3 class="text-lg font-bold text-green-400 mb-2">Visual Corruption</h3>
+          <h3 class="text-lg font-bold text-green-400 mb-2">
+            <span class="lang-en">Visual Corruption</span>
+            <span class="lang-zh">視覺破壞</span>
+          </h3>
           <p class="text-sm text-gray-400">
-            <kbd>Hover</kbd> over images to trigger RGB separation, shake effect, and random color inversion.
+            <span class="lang-en"><kbd>Hover</kbd> over images to trigger RGB separation, shake effect, and random color inversion.</span>
+            <span class="lang-zh"><kbd>懸停</kbd> 在圖片上，觸發 RGB 色差分離、抖動效果和隨機反色。</span>
           </p>
         </div>
 
@@ -197,10 +252,13 @@
           <div class="text-3xl mb-3 text-green-400 opacity-50">
             [null]
           </div>
-          <h3 class="text-lg font-bold text-green-400 mb-2">Element Zap</h3>
+          <h3 class="text-lg font-bold text-green-400 mb-2">
+            <span class="lang-en">Element Zap</span>
+            <span class="lang-zh">元素消除</span>
+          </h3>
           <p class="text-sm text-gray-400">
-            <kbd>Click</kbd> any element to delete it with a spinning animation.
-            Perfect for removing annoying ads!
+            <span class="lang-en"><kbd>Click</kbd> any element to delete it with a spinning animation. Perfect for removing annoying ads!</span>
+            <span class="lang-zh"><kbd>點擊</kbd> 任何元素，用旋轉動畫將其刪除。非常適合移除煩人的廣告！</span>
           </p>
         </div>
       </div>
@@ -208,36 +266,72 @@
 
     <!-- Controls Section -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; CONTROLS_</h2>
+      <h2 class="text-2xl font-bold mb-6 text-green-400">
+        <span class="lang-en">&gt; CONTROLS_</span>
+        <span class="lang-zh">&gt; 操作說明_</span>
+      </h2>
 
       <div class="cyber-border rounded-lg p-6 bg-black/50">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-green-900">
-              <th class="text-left py-3 text-green-400">Action</th>
-              <th class="text-left py-3 text-green-400">Effect</th>
+              <th class="text-left py-3 text-green-400">
+                <span class="lang-en">Action</span>
+                <span class="lang-zh">操作</span>
+              </th>
+              <th class="text-left py-3 text-green-400">
+                <span class="lang-en">Effect</span>
+                <span class="lang-zh">效果</span>
+              </th>
             </tr>
           </thead>
           <tbody class="text-gray-400">
             <tr class="border-b border-green-900/30">
-              <td class="py-3"><kbd>Hover</kbd> text</td>
-              <td class="py-3">Scramble text into glitch characters</td>
+              <td class="py-3">
+                <span class="lang-en"><kbd>Hover</kbd> text</span>
+                <span class="lang-zh"><kbd>懸停</kbd> 文字</span>
+              </td>
+              <td class="py-3">
+                <span class="lang-en">Scramble text into glitch characters</span>
+                <span class="lang-zh">將文字轉換為故障字元</span>
+              </td>
             </tr>
             <tr class="border-b border-green-900/30">
-              <td class="py-3"><kbd>Hover</kbd> image</td>
-              <td class="py-3">Apply RGB split and shake effect</td>
+              <td class="py-3">
+                <span class="lang-en"><kbd>Hover</kbd> image</span>
+                <span class="lang-zh"><kbd>懸停</kbd> 圖片</span>
+              </td>
+              <td class="py-3">
+                <span class="lang-en">Apply RGB split and shake effect</span>
+                <span class="lang-zh">套用 RGB 色差分離和抖動效果</span>
+              </td>
             </tr>
             <tr class="border-b border-green-900/30">
-              <td class="py-3"><kbd>Click</kbd> element</td>
-              <td class="py-3">Delete element with zap animation</td>
+              <td class="py-3">
+                <span class="lang-en"><kbd>Click</kbd> element</span>
+                <span class="lang-zh"><kbd>點擊</kbd> 元素</span>
+              </td>
+              <td class="py-3">
+                <span class="lang-en">Delete element with zap animation</span>
+                <span class="lang-zh">用消除動畫刪除元素</span>
+              </td>
             </tr>
             <tr class="border-b border-green-900/30">
               <td class="py-3"><kbd>Shift</kbd> + <kbd>Click</kbd></td>
-              <td class="py-3">Lock text in permanent scramble mode</td>
+              <td class="py-3">
+                <span class="lang-en">Lock text in permanent scramble mode</span>
+                <span class="lang-zh">永久鎖定文字亂碼狀態</span>
+              </td>
             </tr>
             <tr>
-              <td class="py-3">Control Panel</td>
-              <td class="py-3">Toggle on/off, sound, or reset page</td>
+              <td class="py-3">
+                <span class="lang-en">Control Panel</span>
+                <span class="lang-zh">控制面板</span>
+              </td>
+              <td class="py-3">
+                <span class="lang-en">Toggle on/off, sound, or reset page</span>
+                <span class="lang-zh">切換開關、音效，或重置頁面</span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -246,7 +340,10 @@
 
     <!-- Demo Section -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; DEMO_</h2>
+      <h2 class="text-2xl font-bold mb-6 text-green-400">
+        <span class="lang-en">&gt; DEMO_</span>
+        <span class="lang-zh">&gt; 展示_</span>
+      </h2>
 
       <div class="demo-frame rounded-lg overflow-hidden">
         <iframe
@@ -257,42 +354,85 @@
       </div>
 
       <p class="text-center text-sm text-gray-500 mt-4">
-        The glitcher is already active in this demo. Try hovering and clicking!
+        <span class="lang-en">The glitcher is already active in this demo. Try hovering and clicking!</span>
+        <span class="lang-zh">故障效果已在此展示中啟用。試試懸停和點擊看看！</span>
       </p>
     </section>
 
     <!-- Tech Section -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-6 text-green-400">&gt; TECH_STACK_</h2>
+      <h2 class="text-2xl font-bold mb-6 text-green-400">
+        <span class="lang-en">&gt; TECH_STACK_</span>
+        <span class="lang-zh">&gt; 技術棧_</span>
+      </h2>
 
       <div class="cyber-border rounded-lg p-6 bg-black/50">
         <ul class="space-y-2 text-gray-400 text-sm">
-          <li><span class="text-green-400">Language:</span> Vanilla JavaScript (ES6+)</li>
-          <li><span class="text-green-400">Pattern:</span> IIFE with Event Delegation</li>
-          <li><span class="text-green-400">State:</span> WeakMap for memory-safe element tracking</li>
-          <li><span class="text-green-400">Audio:</span> Web Audio API synthesized sounds</li>
-          <li><span class="text-green-400">CSS:</span> Dynamic injection with keyframe animations</li>
-          <li><span class="text-green-400">Size:</span> ~12KB minified</li>
+          <li>
+            <span class="text-green-400 lang-en">Language:</span>
+            <span class="text-green-400 lang-zh">語言：</span>
+            Vanilla JavaScript (ES6+)
+          </li>
+          <li>
+            <span class="text-green-400 lang-en">Pattern:</span>
+            <span class="text-green-400 lang-zh">模式：</span>
+            <span class="lang-en">IIFE with Event Delegation</span>
+            <span class="lang-zh">IIFE 搭配事件委派</span>
+          </li>
+          <li>
+            <span class="text-green-400 lang-en">State:</span>
+            <span class="text-green-400 lang-zh">狀態管理：</span>
+            <span class="lang-en">WeakMap for memory-safe element tracking</span>
+            <span class="lang-zh">使用 WeakMap 進行記憶體安全的元素追蹤</span>
+          </li>
+          <li>
+            <span class="text-green-400 lang-en">Audio:</span>
+            <span class="text-green-400 lang-zh">音效：</span>
+            <span class="lang-en">Web Audio API synthesized sounds</span>
+            <span class="lang-zh">Web Audio API 即時合成音效</span>
+          </li>
+          <li>
+            <span class="text-green-400 lang-en">CSS:</span>
+            <span class="text-green-400 lang-zh">樣式：</span>
+            <span class="lang-en">Dynamic injection with keyframe animations</span>
+            <span class="lang-zh">動態注入 CSS 搭配關鍵影格動畫</span>
+          </li>
+          <li>
+            <span class="text-green-400 lang-en">Size:</span>
+            <span class="text-green-400 lang-zh">體積：</span>
+            <span class="lang-en">~12KB minified</span>
+            <span class="lang-zh">壓縮後約 12KB</span>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="text-center text-gray-600 text-sm py-8 border-t border-green-900/30">
-      <p>
-        Made with
-        <span class="text-green-400">&lt;/&gt;</span>
-        for
-        <a href="https://tznthou.github.io/muripo-hq/" class="text-green-400 hover:underline">
-          Muripo 30-Day Challenge
-        </a>
-      </p>
-      <p class="mt-2">
-        <a href="https://github.com/tznthou/day-13-cyber-glitch" class="text-gray-500 hover:text-green-400 transition">
-          View on GitHub
-        </a>
-      </p>
-    </footer>
   </div>
+
+  <!-- Language Switcher Script -->
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem('cyber-glitch-lang', lang);
+      // Update button states
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+    }
+
+    // Initialize language on page load
+    (function() {
+      // Check localStorage first
+      let savedLang = localStorage.getItem('cyber-glitch-lang');
+
+      if (!savedLang) {
+        // Detect browser language
+        const browserLang = navigator.language || navigator.userLanguage;
+        savedLang = browserLang.startsWith('zh') ? 'zh-TW' : 'en';
+      }
+
+      setLang(savedLang);
+    })();
+  </script>
 </body>
 </html>

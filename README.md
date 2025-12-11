@@ -7,13 +7,27 @@
 
 > 網頁現實駭客 — 把任何網站變成 Cyberpunk 故障模式
 
-[← 回到 Muripo HQ](https://tznthou.github.io/muripo-hq/) | [English Version](README_EN.md)
+[English Version](README_EN.md)
 
 ---
 
 ## TL;DR
 
 一個 Bookmarklet 工具，只要拖到書籤列，就能在任何網站上啟動 Glitch 效果。滑鼠滑過文字會變成亂碼、滑過圖片會產生 RGB 分離和抖動、點擊任何元素會讓它旋轉消失。完美用來「駭入」討厭的廣告或假裝自己是電影裡的駭客。
+
+---
+
+## 開發心得
+
+這個專案的初衷是想創造一種**體驗的改變**。
+
+我想做一個「破壞器」，或者說是一個「現實改變器」。從網頁開始動手——當滑鼠滑過文字時，文字會瞬間崩解成亂碼；那些煩人的廣告？直接砸碎它！圖片看起來像是故障了一樣閃爍抖動。
+
+主要的想法是：**讓我們在瀏覽網頁的時候，可以用另一個角度來看這個世界。**
+
+每個網頁都是別人精心設計的「現實」，但透過這個工具，你可以暫時打破它、扭曲它、甚至消滅它的一部分。這種「破壞」的快感，加上賽博龐克的視覺風格，我覺得會是一個很有趣的效果。
+
+所以，我開發了這個功能。🎮
 
 ---
 
@@ -191,9 +205,9 @@ npx live-server
 
 ```
 day-13-cyber-glitch/
-├── index.html              # 展示頁 + 安裝說明
+├── index.html              # 展示頁 + 安裝說明（支援中英文切換）
 ├── src/
-│   └── glitcher.js         # 核心腳本（有註解，~400 行）
+│   └── glitcher.js         # 核心腳本（有註解，~650 行）
 ├── dist/
 │   └── glitcher.min.js     # 壓縮版（~12KB）
 ├── demo/
@@ -228,6 +242,14 @@ function scrambleChar(char) {
 ### 漸進還原動畫
 
 ```javascript
+// 時間常數集中管理
+const TIMING = {
+  SCRAMBLE_INTERVAL: 50,    // 文字擾亂更新間隔
+  RESTORE_CHAR_DELAY: 25,   // 每個字元還原間隔
+  RESTORE_MULTIPLIER: 30,   // 還原時間計算係數
+  RESTORE_BUFFER: 100       // 還原緩衝時間
+};
+
 function restoreText(el, original) {
   const chars = el.textContent.split('');
   let i = 0;
@@ -240,7 +262,7 @@ function restoreText(el, original) {
     chars[i] = original[i];  // 每次還原一個字元
     el.textContent = chars.join('');
     i++;
-  }, 25);  // 每 25ms 還原一個字
+  }, TIMING.RESTORE_CHAR_DELAY);  // 使用常數，方便調整
 }
 ```
 
@@ -269,7 +291,7 @@ window.__CYBER_GLITCHER__ = true;
 
 ### 視覺風格
 
-靈感來自《駭客任務》和《乐博龐克 2077》：
+靈感來自《駭客任務》和《賽博龐克 2077》：
 
 - 掃描線濾鏡覆蓋整個頁面
 - 霓虹綠發光效果
