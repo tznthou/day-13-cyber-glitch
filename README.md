@@ -5,6 +5,8 @@
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-ES6+-f7df1e.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Web Audio API](https://img.shields.io/badge/Web_Audio-API-ff6b6b.svg)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 
+[← 回到 Muripo HQ](https://tznthou.github.io/muripo-hq/)
+
 > 網頁現實駭客 — 把任何網站變成 Cyberpunk 故障模式
 
 [English Version](README_EN.md)
